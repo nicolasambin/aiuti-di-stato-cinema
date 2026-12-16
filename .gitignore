@@ -1,0 +1,22 @@
+# Dati scaricati e generati: si rigenerano con gli script (vedi README_TECNICO.md).
+# Non vanno nel repository: sono pesanti e contengono dati personali
+# (nomi e codici fiscali di ditte individuali).
+data/
+output/
+site/
+*.part
+
+# Sistema e Python
+.DS_Store
+__pycache__/
+*.pyc
+.venv/
+.claude/
+
+# Segreti: il progetto non ne usa, ma non devono mai finire nel repository per errore
+.env
+.env.*
+*.pem
+*.key
+secrets.*
+credentials*

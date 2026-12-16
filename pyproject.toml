@@ -1,0 +1,16 @@
+[project]
+name = "aiuti-di-stato-cinema"
+version = "0.1.0"
+description = "Aiuti di Stato al cinema dal Registro Nazionale degli Aiuti: estrazione dei dati e dashboard"
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Nicola Sambin" }]
+requires-python = ">=3.14"
+# truststore: per i download HTTPS si usano i certificati del sistema operativo.
+# Per il resto gli script usano solo la libreria standard.
+dependencies = [
+    "truststore>=0.10.5",
+]
+
+[tool.uv]
+package = false   # sono script, non un pacchetto da installare

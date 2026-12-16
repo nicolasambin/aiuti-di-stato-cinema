@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aiuti di Stato al cinema</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="js/app.js"></script>
+</head>
+<body>
+<div class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Aiuti di Stato <em>al cinema</em></h1>
+      <span class="src" id="src"></span>
+    </div>
+    <nav class="tabs" id="tabs">
+      <a href="#panoramica" data-v="panoramica">Panoramica</a>
+      <a href="#concedenti" data-v="concedenti">Concedenti</a>
+      <a href="#beneficiari" data-v="beneficiari">Beneficiari</a>
+      <a href="#aiuti" data-v="aiuti">Aiuti</a>
+      <a href="#metodo" data-v="metodo">Metodo e fonti</a>
+    </nav>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="controls">
+    <div class="ctl"><span class="eyebrow">Misure</span>
+      <div class="seg" id="scope"><button data-v="spec" class="on">Solo misure per il cinema</button><button data-v="all">Tutte le misure</button></div>
+    </div>
+    <div class="ctl"><label class="eyebrow" for="f-reg">Regione</label><div class="combo" id="c-reg"></div></div>
+    <div class="ctl"><label class="eyebrow" for="f-conc">Soggetto concedente</label><div class="combo" id="c-conc"></div></div>
+    <div class="ctl"><label class="eyebrow" for="f-ben">Beneficiario</label><div class="combo" id="c-ben"></div></div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="notice" id="notice" hidden role="status"></div>
+
+  <main>
+    <!-- PANORAMICA -->
+    <section class="view" id="v-panoramica">
+      <p class="lead" id="lead"></p>
+      <div class="kpis" id="kpis"></div>
+      <p class="reading-note"><b>Come leggere gli importi.</b> Sono aiuti concessi, non pagamenti. Per un credito d’imposta l’importo è il beneficio fiscale riconosciuto all’impresa, per un contributo la somma assegnata, per garanzie e prestiti solo il vantaggio rispetto alle condizioni di mercato. Dettagli in <a href="#metodo">Metodo e fonti</a>.</p>
+
+      <div class="block">
+        <div class="block-head">
+          <div><h2>Aiuti concessi per anno</h2><p class="sub">Sopra il valore degli aiuti, sotto il loro numero. Clicca un anno, o trascina su più anni, per filtrare la pagina.</p></div>
+          <div class="legend" id="legend-year"></div>
+        </div>
+        <div class="chart year-chart" id="ch-year"></div>
+        <div class="year-foot"><span id="year-sel"></span></div>
+      </div>
+
+      <div class="cols block">
+        <div>
+          <div class="block-head"><div><h2>Chi concede</h2><p class="sub">Primi soggetti per elemento di aiuto</p></div></div>
+          <div class="hbars" id="hb-conc"></div>
+          <button class="link-btn more" data-go="concedenti">Tutti i soggetti concedenti →</button>
+        </div>
+        <div>
+          <div class="block-head"><div><h2>A chi</h2><p class="sub">Primi beneficiari per elemento di aiuto</p></div></div>
+          <div class="hbars" id="hb-ben"></div>
+          <button class="link-btn more" data-go="beneficiari">Tutti i beneficiari →</button>
+        </div>
+      </div>
+
+      <div class="cols block">
+        <div>
+          <div class="block-head"><div><h2>Dove</h2><p class="sub">Regione del beneficiario, per elemento di aiuto. Clicca una regione per filtrare.</p></div></div>
+          <div class="map-wrap"><div class="map-row"><div class="geomap" id="map-reg"></div><div class="reg-list" id="reg-list"></div></div><div class="map-legend" id="map-legend"></div></div>
+          <p class="sub" id="map-note"></p>
+        </div>
+        <div>
+          <div class="block-head"><div><h2>In che forma</h2><p class="sub">Categoria dello strumento di aiuto nel registro</p></div></div>
+          <div class="hbars" id="hb-strum"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONCEDENTI -->
+    <section class="view" id="v-concedenti" hidden>
+      <div class="split">
+        <div>
+          <input type="search" class="list-search" id="conc-search" placeholder="Cerca un soggetto concedente">
+          <div class="eyebrow list-count" id="conc-count"></div>
+          <div class="plist" id="conc-list"></div>
+        </div>
+        <div class="profile" id="conc-profile"></div>
+      </div>
+    </section>
+
+    <!-- BENEFICIARI -->
+    <section class="view" id="v-beneficiari" hidden>
+      <div class="ineq" id="ineq">
+        <div class="chart" id="ch-lorenz"></div>
+        <div><div class="eyebrow">Quanto sono concentrati gli aiuti</div><div class="lorenz-notes" id="lorenz-notes"></div></div>
+      </div>
+      <div class="toolbar"><span class="count" id="ben-count"></span><span class="count">Clicca un beneficiario per la sua scheda</span></div>
+      <div class="table-wrap"><table id="t-ben"></table></div>
+      <div class="pager" id="p-ben"></div>
+    </section>
+
+    <!-- AIUTI -->
+    <section class="view" id="v-aiuti" hidden>
+      <div class="toolbar">
+        <label class="ctl"><span class="eyebrow">Cerca negli aiuti</span><input type="search" id="aid-q" class="aid-search" placeholder="Progetto, misura, COR, CUP…"></label>
+        <div class="toolbar-actions"><span class="count" id="aid-count"></span><button class="btn" id="export">Scarica CSV</button></div>
+      </div>
+      <div class="aid-hist">
+        <div class="aid-hist-head"><span class="eyebrow">Quanto valgono gli aiuti</span><span class="sub" id="aid-hist-sum"></span></div>
+        <div class="chart" id="ch-aid-hist"></div>
+        <p class="sub aid-hist-note">Distribuzione degli aiuti per elemento di aiuto, su scala logaritmica: due fasce per ogni decade (da 1.000 a 3.200 €, da 3.200 a 10.000 € e così via), l’altezza è il numero di aiuti. Ogni aiuto conta una volta: la stessa opera può riceverne più d’uno (per esempio tax credit e contributo, o crediti in più tranche).</p>
+      </div>
+      <div class="table-wrap"><table id="t-aiuti"></table></div>
+      <div class="pager" id="p-aiuti"></div>
+    </section>
+
+    <!-- METODO -->
+    <section class="view prose" id="v-metodo" hidden></section>
+  </main>
+</div>
+<div class="wrap"><footer id="footer"></footer></div>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="drawer" id="drawer" hidden aria-modal="true" role="dialog">
+  <header><div id="dr-head"></div><button class="close" id="dr-close" aria-label="Chiudi">×</button></header>
+  <div class="body" id="dr-body"></div>
+</aside>
+<div class="tip" id="tip"></div>
+<div class="loading" id="loading" role="status">Caricamento dei dati…</div>
+
+</body>
+</html>
