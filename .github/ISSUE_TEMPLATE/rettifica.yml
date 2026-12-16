@@ -1,0 +1,40 @@
+name: Segnalazione o rettifica
+description: Un dato sbagliato, un aiuto classificato male, o la richiesta di correggere o rimuovere un dato che ti riguarda
+title: "[Rettifica] "
+labels: [rettifica]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Grazie della segnalazione. **Questa pagina è pubblica:** non scrivere codici fiscali, indirizzi, numeri di telefono o altri dati personali. Per indicare un aiuto basta il suo codice COR, che trovi nella scheda dell'aiuto nella dashboard.
+
+        I dati vengono dal Registro Nazionale degli Aiuti e sono registrati dall'amministrazione che ha concesso l'aiuto: se l'errore è nel dato di origine, segnalalo anche a lei.
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Di che cosa si tratta?
+      options:
+        - Un dato sbagliato (importo, beneficiario, regione, data…)
+        - Una misura classificata male (per il cinema / generale)
+        - Correzione o rimozione di un dato che mi riguarda
+        - Un errore della dashboard o del codice
+        - Altro
+    validations:
+      required: true
+  - type: input
+    id: riferimento
+    attributes:
+      label: Quale aiuto, beneficiario o misura?
+      description: Codice COR dell'aiuto, codice CAR della misura, oppure il nome dell'impresa come appare nella dashboard.
+      placeholder: "es. COR 12345678"
+  - type: textarea
+    id: descrizione
+    attributes:
+      label: Che cosa è sbagliato, e come dovrebbe essere?
+    validations:
+      required: true
+  - type: input
+    id: fonte
+    attributes:
+      label: Fonte (facoltativa)
+      description: Un link pubblico che documenta il dato corretto, per esempio l'atto di concessione.

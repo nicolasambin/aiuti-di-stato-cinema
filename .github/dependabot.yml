@@ -1,0 +1,12 @@
+# Una volta al mese propone, con una pull request, l'aggiornamento delle dipendenze
+# Python (uv.lock) e delle azioni usate dai workflow.
+version: 2
+updates:
+  - package-ecosystem: uv
+    directory: /
+    schedule:
+      interval: monthly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
