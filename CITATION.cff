@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "Se usi questi dati o questo codice, cita così."
+title: "Aiuti di Stato al cinema"
+abstract: "Aiuti di Stato al cinema e all'audiovisivo in Italia dal 2022: estrazione dagli open data del Registro Nazionale degli Aiuti (settore NACE J.59.1) e dashboard."
+type: software
+authors:
+  - family-names: Sambin
+    given-names: Nicola
+repository-code: "https://github.com/nicolasambin/aiuti-di-stato-cinema"
+url: "https://nicolasambin.github.io/aiuti-di-stato-cinema/"
+license: MIT
+keywords:
+  - aiuti di Stato
+  - cinema
+  - audiovisivo
+  - open data
+  - Registro Nazionale degli Aiuti
+references:
+  - type: data
+    title: "Open data Aiuti – Registro Nazionale degli Aiuti di Stato"
+    authors:
+      - name: "Ministero delle Imprese e del Made in Italy"
+    url: "https://www.incentivitalia.gov.it/open-data/aiuti"
+    license: CC-BY-4.0

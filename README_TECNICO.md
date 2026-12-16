@@ -29,6 +29,8 @@ tests/test_regole.py                test delle regole di merito
 tests/test_estrazione.py            test del percorso completo di rna_cinema.py, su zip finti
 README.md, README_TECNICO.md        contesto e risultati; questo documento
 LICENSE                             licenza MIT del codice
+CITATION.cff                        come citare il progetto (pulsante «Cite this repository» su GitHub)
+.github/                            test automatici, Dependabot, modulo per le segnalazioni
 Makefile                            i comandi abituali
 misure_classificazione_manuale.csv  (facoltativo) correzioni manuali della classificazione
 pyproject.toml, uv.lock             progetto uv: versione minima di Python, dipendenze
@@ -227,6 +229,8 @@ Prima di pubblicare il sito vanno compilati `AUTORE` e `SEGNALAZIONI` in `web/js
 ```bash
 uv run python -m unittest discover -s tests -v    # oppure: make test
 ```
+
+Su GitHub i test girano a ogni push e pull request (`.github/workflows/test.yml`).
 
 I test usano dati inventati e non richiedono né i file scaricati né la rete.
 
