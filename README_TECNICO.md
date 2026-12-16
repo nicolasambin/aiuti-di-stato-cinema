@@ -220,7 +220,7 @@ In questo repository i branch sono due:
 
 Così i dati, rigenerati a ogni aggiornamento, non appesantiscono la storia del codice. I due branch non vanno mai uniti.
 
- Prima di pubblicarlo vanno compilati `AUTORE` e `SEGNALAZIONI` in `web/js/config.js`, e conviene lanciare `make test`, che controlla anche che in `site/data.json` non restino dati personali. Quello che si pubblica è pubblico: nomi e codici fiscali delle società, titoli e descrizioni dei progetti.
+Prima di pubblicare il sito vanno compilati `AUTORE` e `SEGNALAZIONI` in `web/js/config.js`, e conviene lanciare `make test`, che controlla anche che in `site/data.json` non restino dati personali. Quello che si pubblica è pubblico: nomi e codici fiscali delle società, titoli e descrizioni dei progetti.
 
 ## Test e controlli
 
