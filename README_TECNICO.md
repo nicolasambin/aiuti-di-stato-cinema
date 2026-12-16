@@ -181,7 +181,7 @@ web/js/combo.js    campo di ricerca con elenco (combobox ARIA) usato dai tre fil
 web/js/drawer.js   pannello laterale: scheda dell'aiuto e del beneficiario
 web/js/views.js    le schede Panoramica, Concedenti, Beneficiari, Aiuti, Metodo; tabelle ed export CSV
 web/js/app.js      punto d'ingresso: filtri in alto, navigazione, piè di pagina, avvio
-web/js/config.js   chi pubblica e dove si segnalano errori: da compilare prima di pubblicare
+web/js/config.js   autore (con link facoltativo), repository e contatto per le segnalazioni
 ```
 
 I moduli si importano in quest'ordine, senza cicli: `util → data → state → charts → combo, drawer → views → app`. Quando un grafico o una scheda deve ridisegnare la pagina o cambiare scheda chiama `app.render()` o `app.go()`. `app` è un oggetto di `state.js` che `app.js` riempie all'avvio.

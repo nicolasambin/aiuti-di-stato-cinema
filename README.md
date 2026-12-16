@@ -2,7 +2,7 @@
 
 Quanto incentivi sono stati concessi alle imprese del cinema e dell'audiovisivo, chi lo concede, a chi arriva e in che forma? Questo progetto prova a rispondere con i dati del **Registro Nazionale degli Aiuti di Stato (RNA)**, la banca dati in cui ogni amministrazione italiana deve registrare gli aiuti che concede alle imprese.
 
-Il risultato è una **dashboard** e un insieme di file ricostruibili da chiunque. Come si generano è spiegato nel [README tecnico](README_TECNICO.md).
+Il risultato è una **[dashboard](https://nicolasambin.github.io/aiuti-di-stato-cinema/)** e un insieme di file ricostruibili da chiunque. Come si generano è spiegato nel [README tecnico](README_TECNICO.md).
 
 > Le cifre di questa pagina si riferiscono agli aiuti concessi dal 1° gennaio 2022 al 2 dicembre 2026 (ultimo aiuto presente) a imprese con attività NACE J.59.1, con importo nominale di almeno 1.000 €. Gli open data RNA sono stati scaricati a dicembre 2026. Gli importi sono in **elemento di aiuto**: il valore economico dell'aiuto *concesso* all'impresa, che non coincide con le somme pagate (vedi [Come leggere gli importi](#come-leggere-gli-importi)).
 
@@ -193,4 +193,4 @@ Chi trova un errore, o ritiene che un dato che lo riguarda sia sbagliato o tratt
 
 ### Come citare
 
-> Elaborazione su open data del Registro Nazionale degli Aiuti di Stato (Ministero delle Imprese e del Made in Italy), licenza CC BY 4.0. Aiuti a imprese con attività NACE J.59.1, concessi dal 2022.
+> Nicola Sambin, *Aiuti di Stato al cinema*, https://nicolasambin.github.io/aiuti-di-stato-cinema/. Elaborazione su open data del Registro Nazionale degli Aiuti di Stato (Ministero delle Imprese e del Made in Italy), licenza CC BY 4.0. Aiuti a imprese con attività NACE J.59.1, concessi dal 2022.
