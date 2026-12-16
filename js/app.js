@@ -1,7 +1,7 @@
 /* Punto d'ingresso: filtri in alto, navigazione tra le schede, avvio.
    Ordine dei moduli: util → data → state → charts → combo, drawer → views → app. */
-import { $, el, fDate, fInt } from "./util.js";
-import { AUTORE } from "./config.js";
+import { $, el, fDate, fInt, safeLink } from "./util.js";
+import { AUTORE, AUTORE_LINK, REPOSITORY } from "./config.js";
 import { AIUTI, RAW, YEARS } from "./data.js";
 import { app, BEN_LABEL, compute, countBy, F, passFilters, S, shortReg, TAA } from "./state.js";
 import { combo, syncCombos } from "./combo.js";
@@ -78,11 +78,13 @@ function drawView() {
 
 /* ══ Avvio ═════════════════════════════════════════════════ */
 $("src").textContent = `Registro Nazionale degli Aiuti · NACE J.59.1 · ${YEARS[0]}–${YEARS[YEARS.length - 1]}`;
-{ // piè di pagina: fonte, licenza, data dei dati e avvertenze essenziali, visibili in ogni scheda
+{ // piè di pagina: fonte, licenza, data dei dati, autore, codice e avvertenze essenziali, visibili in ogni scheda
   const f = $("footer"), a = el("a", null, "Registro Nazionale degli Aiuti di Stato"); a.href = "https://www.incentivitalia.gov.it/open-data/aiuti"; a.rel = "noopener noreferrer";
   const last = RAW.files[RAW.files.length - 1];
   f.replaceChildren(el("p", null, ""), el("p", null, "Gli importi sono aiuti concessi, non pagamenti. La presenza di un’impresa non indica alcuna irregolarità. Le persone fisiche non sono identificabili. Metodo, limiti e licenze nella sezione «Metodo e fonti»."));
-  f.firstChild.append("Fonte: elaborazione su open data del ", a, ` (Ministero delle Imprese e del Made in Italy), licenza CC BY 4.0. Ultimo file usato: ${fileMonth(last)}, che può essere incompleto${RAW.generato ? `; elaborazione del ${fDate(RAW.generato)}` : ""}.`, AUTORE ? ` A cura di ${AUTORE}.` : "");
+  f.firstChild.append("Fonte: elaborazione su open data del ", a, ` (Ministero delle Imprese e del Made in Italy), licenza CC BY 4.0. Ultimo file usato: ${fileMonth(last)}, che può essere incompleto${RAW.generato ? `; elaborazione del ${fDate(RAW.generato)}` : ""}.`);
+  if (AUTORE) f.firstChild.append(" A cura di ", safeLink(AUTORE_LINK, AUTORE) || AUTORE, ".");
+  if (REPOSITORY) f.firstChild.append(" Codice e metodo: ", safeLink(REPOSITORY, "repository su GitHub"), ".");
 }
 Object.assign(app, { render, drawView, go });
 initControls(); initViews(); syncControls(); compute(); drawChips(); drawNotice(); setView(location.hash.slice(1));

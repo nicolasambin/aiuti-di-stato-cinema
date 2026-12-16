@@ -1,6 +1,6 @@
 /* Le cinque schede della pagina. Ogni draw…() legge lo stato (S, F…) e ridisegna la sua sezione. */
 import { $, block, el, fAxis, fDate, fEur, fInt, fShort, fWords, ilPct, alPct, isFiscal, NOMINALE_NOTE, nf, pct, STRUM_NOTE, strumParts, strumShort, sum, two } from "./util.js";
-import { AUTORE, SEGNALAZIONI } from "./config.js";
+import { REPOSITORY, SEGNALAZIONI } from "./config.js";
 import { AIUTI, RAW } from "./data.js";
 import { aggBy, app, BASE, F, FY, S } from "./state.js";
 import { byYear, columns, drawAidHist, drawLegend, drawLorenz, drawMap, gini, hbars, mirrorYears, SER_EL, yearTipRows } from "./charts.js";
@@ -266,7 +266,7 @@ function drawMetodo() {
     H("Licenze"),
     ul([["Dati RNA: ", link("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/deed.it"), ", Ministero delle Imprese e del Made in Italy. I dati elaborati di questa dashboard sono rilasciati con la stessa licenza: chi li riusa deve citare sia il RNA sia questa elaborazione."],
       ["Confini regionali: ", link("openpolis/geojson-italy", "https://github.com/openpolis/geojson-italy"), ", CC BY 4.0, semplificati per la mappa."],
-      ["Codice della dashboard: licenza MIT."]]),
+      ["Codice della dashboard: licenza MIT", ...(REPOSITORY ? [", su ", link("GitHub", REPOSITORY), ", insieme al metodo completo e agli script che scaricano ed elaborano i dati"] : []), "."]]),
 
     H("Segnalazioni e rettifiche"),
     P("Chi trova un errore, o ritiene che un dato che lo riguarda sia sbagliato o trattato in modo non corretto, può chiederne la correzione o la rimozione",
