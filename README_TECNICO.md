@@ -211,7 +211,16 @@ La pagina non carica nulla da altri siti (niente font esterni, statistiche o coo
 
 ### Pubblicazione
 
-`site/` è un sito statico: basta un qualsiasi hosting di file statici, per esempio GitHub Pages. Prima di pubblicarlo vanno compilati `AUTORE` e `SEGNALAZIONI` in `web/js/config.js`, e conviene lanciare `make test`, che controlla anche che in `site/data.json` non restino dati personali. Quello che si pubblica è pubblico: nomi e codici fiscali delle società, titoli e descrizioni dei progetti.
+`site/` è un sito statico: basta un qualsiasi hosting di file statici, per esempio GitHub Pages.
+
+In questo repository i branch sono due:
+
+- **`main`** contiene solo il codice, senza dati;
+- **`gh-pages`** contiene solo il sito pubblicato, cioè il contenuto di `site/` con `data.json`, ed è la sorgente di GitHub Pages.
+
+Così i dati, rigenerati a ogni aggiornamento, non appesantiscono la storia del codice. I due branch non vanno mai uniti.
+
+ Prima di pubblicarlo vanno compilati `AUTORE` e `SEGNALAZIONI` in `web/js/config.js`, e conviene lanciare `make test`, che controlla anche che in `site/data.json` non restino dati personali. Quello che si pubblica è pubblico: nomi e codici fiscali delle società, titoli e descrizioni dei progetti.
 
 ## Test e controlli
 
