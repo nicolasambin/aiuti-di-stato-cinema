@@ -267,3 +267,16 @@ footer { border-top: 1px solid var(--rule); padding: 28px 0 50px; color: var(--i
   dl.facts dd { margin-bottom: 10px; }
   .top { position: static; }
 }
+
+/* ── Telefoni ───────────────────────────────────────────── */
+@media (max-width: 640px) {
+  .controls .seg button { flex: 1 1 auto; white-space: nowrap; padding: 0 10px; }
+  .big-amount { grid-template-columns: 1fr; }
+  .big-amount .v { font-size: 26px; }
+  .nomob { display: none; }
+  table { font-size: 13.5px; }
+  th { white-space: normal; padding: 10px 8px; font-size: 11px; }
+  td { padding: 12px 8px; overflow-wrap: anywhere; }
+  td.r { overflow-wrap: normal; }
+  td.r .sub { white-space: normal; }
+}

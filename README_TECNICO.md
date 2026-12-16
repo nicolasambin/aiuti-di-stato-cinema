@@ -25,6 +25,7 @@ Gli stessi passi sono nel `Makefile`: `make dati`, `make sito`, `make mostra`, e
 rna_cinema.py                       scarica gli open data e ne estrae gli aiuti al cinema
 build_dashboard.py                  legge output/cinema_aiuti.csv, classifica le misure, genera il sito
 web/                                la dashboard: HTML, CSS e JS, senza librerie e senza dati
+grafica/anteprima.html              sorgente dell'immagine di anteprima per i social (web/anteprima.png)
 tests/test_regole.py                test delle regole di merito
 tests/test_estrazione.py            test del percorso completo di rna_cinema.py, su zip finti
 README.md, README_TECNICO.md        contesto e risultati; questo documento
@@ -193,6 +194,16 @@ Il flusso è semplice: un'azione dell'utente cambia `S`, poi `render()` ricalcol
 **Nomi nel codice.** I campi dei dati e i concetti del dominio hanno nomi italiani, come nel registro (`elemento`, `misura`, `conc`, `ben`, `drawAiuti`). I meccanismi generici hanno nomi inglesi (`render`, `compute`, `combo`, `drawer`). I testi visibili sono sempre in italiano.
 
 Per modificare la dashboard si lavora in `web/` e si rilancia `build_dashboard.py`, oppure si copiano i file in `site/`: i dati non cambiano.
+
+**Anteprima nei social.** `web/index.html` contiene i tag Open Graph: titolo, descrizione e l'immagine `anteprima.png` (1200×630), mostrati quando il link è condiviso su LinkedIn, social o chat. Gli indirizzi sono assoluti, quindi chi pubblica il sito altrove deve cambiarli. L'immagine non contiene numeri, così non invecchia con gli aggiornamenti. Si rigenera da `grafica/anteprima.html` con Chrome:
+
+```bash
+"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars \
+  --force-device-scale-factor=1 --window-size=1200,630 \
+  --screenshot=web/anteprima.png "file://$PWD/grafica/anteprima.html"
+```
+
+**Telefoni.** Sotto i 640 px di larghezza le tabelle mostrano solo le colonne essenziali (le altre hanno `mobile: false` in `views.js`): il resto è nella scheda che si apre toccando la riga.
 
 La pagina non carica nulla da altri siti (niente font esterni, statistiche o cookie): così chi la visita non trasmette il proprio indirizzo IP a terzi. I titoli usano un font serif di sistema (Bodoni 72 su macOS, altrimenti Didot o Georgia).
 

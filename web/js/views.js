@@ -91,11 +91,12 @@ function drawConcProfile() {
 }
 
 /* ══ Tabelle e paginazione ═════════════════════════════════ */
+// colonne con mobile: false nascoste sui telefoni (classe nomob): restano nella scheda che si apre dalla riga
 function table(tbl, cols, rows, st, redraw, onRow) {
   tbl.replaceChildren();
   const tr = el("tr");
   cols.forEach(c => {
-    const th = el("th", (c.r ? "r " : "") + (c.sort === false ? "nosort " : "") + (st.key === c.key ? "sorted" + (st.asc ? " asc" : "") : ""), c.label);
+    const th = el("th", (c.r ? "r " : "") + (c.sort === false ? "nosort " : "") + (c.mobile === false ? "nomob " : "") + (st.key === c.key ? "sorted" + (st.asc ? " asc" : "") : ""), c.label);
     if (c.sort !== false) {
       const sortBy = () => { if (st.key === c.key) st.asc = !st.asc; else { st.key = c.key; st.asc = !c.r; } redraw(); };
       th.tabIndex = 0;
@@ -109,7 +110,7 @@ function table(tbl, cols, rows, st, redraw, onRow) {
   const tb = el("tbody");
   rows.forEach(r => {
     const row = el("tr");
-    cols.forEach(c => { const td = el("td", c.cls || (c.r ? "r" : "")); const v = c.render(r); if (v instanceof Node) td.append(v); else td.textContent = v ?? ""; row.append(td); });
+    cols.forEach(c => { const td = el("td", (c.cls || (c.r ? "r" : "")) + (c.mobile === false ? " nomob" : "")); const v = c.render(r); if (v instanceof Node) td.append(v); else td.textContent = v ?? ""; row.append(td); });
     row.addEventListener("click", () => onRow(r)); tb.append(row);
   });
   if (!rows.length) { const row = el("tr"), td = el("td", "muted", "Nessun risultato con i filtri scelti."); td.colSpan = cols.length; row.append(td); tb.append(row); }
@@ -152,13 +153,13 @@ function drawBeneficiari() {
   $("ben-count").textContent = `${fInt(rows.length)} beneficiari`;
   const rank = new Map([...rows].sort((a, b) => b.el - a.el).map((r, i) => [r.key, i + 1]));
   table($("t-ben"), [
-    { key: "rank", label: "#", cls: "muted", sort: false, render: r => rank.get(r.key) },
+    { key: "rank", label: "#", cls: "muted", sort: false, mobile: false, render: r => rank.get(r.key) },
     { key: "ben", label: "Beneficiario", render: r => two(r.ben, `${r.cf} · ${r.tipo}`) },
-    { key: "regione", label: "Regione", cls: "muted", render: r => r.regione },
+    { key: "regione", label: "Regione", cls: "muted", mobile: false, render: r => r.regione },
     { key: "n", label: "Aiuti", r: true, render: r => fInt(r.n) },
-    { key: "conc", label: "Concedenti", r: true, render: r => fInt(r.conc) },
+    { key: "conc", label: "Concedenti", r: true, mobile: false, render: r => fInt(r.conc) },
     { key: "el", label: "Elemento di aiuto", r: true, render: r => fEur(r.el) },
-    { key: "share", label: "Quota", r: true, render: r => pct(r.share) },
+    { key: "share", label: "Quota", r: true, mobile: false, render: r => pct(r.share) },
   ], rows.slice(benPage * BEN_PAGE, (benPage + 1) * BEN_PAGE), benSort, () => { benPage = 0; drawBeneficiari(); }, r => openBen(r.key));
   pager($("p-ben"), benPage, rows.length, BEN_PAGE, p => { benPage = p; drawBeneficiari(); });
 }
@@ -171,10 +172,10 @@ function drawAiuti() {
   $("aid-count").textContent = `${fInt(aidRows.length)} aiuti`;
   drawAidHist(aidRows);
   table($("t-aiuti"), [
-    { key: "data", label: "Data", cls: "muted", render: a => fDate(a.data) },
+    { key: "data", label: "Data", cls: "muted", mobile: false, render: a => fDate(a.data) },
     { key: "ben", label: "Beneficiario", render: a => two(a.ben, a.regione) },
     { key: "titolo", label: "Progetto", render: a => { const d = two(a.titolo || "—"); if (!a.spec) d.firstChild.append(el("span", "badge", "generale")); return d; } },
-    { key: "misura", label: "Misura e concedente", render: a => two(a.misura, a.conc) },
+    { key: "misura", label: "Misura e concedente", mobile: false, render: a => two(a.misura, a.conc) },
     { key: "elemento", label: "Elemento di aiuto", r: true, render: a => two(fEur(a.elemento), strumShort(a.strumento)) },
   ], aidRows.slice(aidPage * AID_PAGE, (aidPage + 1) * AID_PAGE), aidSort, () => { aidPage = 0; drawAiuti(); }, a => openAid(a));
   pager($("p-aiuti"), aidPage, aidRows.length, AID_PAGE, p => { aidPage = p; drawAiuti(); });
